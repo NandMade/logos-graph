@@ -1,0 +1,39 @@
+id       = "counting-and-tally-marks"
+title    = "Counting On and Tally Marks"
+kind     = "math"
+grades   = ["K"]
+sequence = 20
+domains  = ["math"]
+summary  = """
+From counting objects to recording counts: tally marks in groups of five,
+counting on from a known number, and comparing 'more' and 'fewer' using real
+collections from the garden."""
+skills   = ["tally in fives", "count on from a number", "compare two collections"]
+
+[demand]
+problem = "We counted 7 sprouts yesterday and 11 today. How do we remember yesterday's number, and how many new ones came up?"
+
+[before]
+summary = "A count lived only in someone's memory and was lost or argued over the next day."
+
+[after]
+summary = "Notched bones and tally marks let people store counts outside their heads, the seed of all written number."
+
+[[resources]]
+title    = "Tally-mark egg log"
+modality = "hands_on"
+free     = true
+notes    = "Tally eggs, seeds or birds each day on a sheet kept in the Builder's Notebook."
+
+[[resources]]
+title    = "Counting rhymes (public-domain audio)"
+url      = "https://librivox.org/"
+provider = "LibriVox"
+modality = "audio"
+free     = true
+notes    = "Search for Mother Goose collections."
+
+[[edges]]
+to   = "builders-notebook"
+kind = "contributes_to"
+why  = "The first page of the Builder's Notebook is a tally sheet."

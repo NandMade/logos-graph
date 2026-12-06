@@ -1,0 +1,157 @@
+{{define "node-detail"}}{{$v := .}}{{$n := .Node}}
+<article class="node kind-{{$n.Kind}}">
+  <header class="node-head">
+    <p class="eyebrow">
+      {{- if eq $n.Kind "math"}}Math branch{{else if eq $n.Kind "project"}}Cumulative project{{else}}Unit{{end}}
+      · {{if eq $n.GradeLabel "K"}}Kindergarten{{else}}Grade {{$n.GradeLabel}}{{end}}
+      {{- with $n.Era}} · {{.}}{{end}}
+    </p>
+    <h1>{{if $v.Fragment}}<a href="/nodes/{{$n.ID}}">{{$n.Title}}</a>{{else}}{{$n.Title}}{{end}}</h1>
+    {{- with $n.Domains}}
+    <ul class="tags" aria-label="Domains">{{range .}}<li>{{humanize .}}</li>{{end}}</ul>
+    {{- end}}
+  </header>
+
+  <p class="lead">{{$n.Summary}}</p>
+  {{- with $n.WhyItMatters}}
+  <p class="why"><strong>Why it matters.</strong> {{.}}</p>
+  {{- end}}
+
+  {{- if ne $n.Kind "project"}}
+  <section class="before-after" aria-label="Before and after">
+    <div class="before">
+      <h2>Before</h2>
+      <p>{{$n.Before.Summary}}</p>
+      {{with $n.Before.Points}}<ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    </div>
+    <div class="ba-arrow" aria-hidden="true">→</div>
+    <div class="after">
+      <h2>After</h2>
+      <p>{{$n.After.Summary}}</p>
+      {{with $n.After.Points}}<ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    </div>
+  </section>
+  {{- end}}
+
+  {{- with $n.Demand}}
+  <section class="demand">
+    <h2>The problem that demands this math</h2>
+    <blockquote>{{.Problem}}</blockquote>
+  </section>
+  {{- end}}
+
+  {{- with $n.Artifact}}
+  <section class="artifact">
+    <h2>The lasting artifact</h2>
+    <p>{{.Description}}</p>
+    {{with .Form}}<p class="muted">Form: {{.}}</p>{{end}}
+    {{with .Milestones}}<ol>{{range .}}<li>{{.}}</li>{{end}}</ol>{{end}}
+  </section>
+  {{- end}}
+
+  {{- with $v.Contributors}}
+  <section class="contributors">
+    <h2>Units that add to it</h2>
+    <ul class="edges">{{range .}}<li><a href="/nodes/{{.From.ID}}">{{.From.Title}}</a> <span class="muted">Gr {{.From.GradeLabel}}</span>{{with .Why}}: {{.}}{{end}}</li>{{end}}</ul>
+  </section>
+  {{- end}}
+
+  {{- with $n.LiberalArts}}
+  <section class="liberal-arts">
+    <h2>{{if .Pivot}}The classical pivot: Trivium and revised Quadrivium{{else}}Liberal arts exercised{{end}}</h2>
+    {{with .Trivium}}<p><strong>Trivium:</strong> {{join . ", "}}</p>{{end}}
+    {{with .Quadrivium}}<p><strong>Quadrivium:</strong> {{join . ", "}}</p>{{end}}
+    {{with .Notes}}<p class="muted">{{.}}</p>{{end}}
+  </section>
+  {{- end}}
+
+  {{- with $n.Worldview}}
+  <section class="worldview">
+    <h2>Perspectives</h2>
+    <div class="lenses">
+      {{- range .Lenses}}
+      <article class="lens lens-{{.Key}}">
+        <h3>{{lensTitle .Key}}</h3>
+        <p>{{.Summary}}</p>
+        <p class="steelman"><strong>Its strongest case:</strong> {{.StrongestCase}}</p>
+        {{with .Sources}}<ul class="sources">{{range .}}<li>{{template "resource-link" .}}</li>{{end}}</ul>{{end}}
+      </article>
+      {{- end}}
+    </div>
+    {{- with .Compare}}
+    <div class="compare">
+      <div><h3>Where they agree</h3><ul>{{range .Agreements}}<li>{{.}}</li>{{end}}</ul></div>
+      <div><h3>Where they part ways</h3><ul>{{range .Disagreements}}<li>{{.}}</li>{{end}}</ul></div>
+      <div><h3>Questions to discuss</h3><ol>{{range .Questions}}<li>{{.}}</li>{{end}}</ol></div>
+    </div>
+    {{- end}}
+  </section>
+  {{- end}}
+
+  {{- with $v.Resources}}
+  <section class="resources">
+    <h2>Resources</h2>
+    {{- range .}}
+    <div class="res-group">
+      <h3 class="modality modality-{{.Modality}}">{{modalityLabel .Modality}}</h3>
+      <ul>{{range .Resources}}<li>{{template "resource-link" .}}</li>{{end}}</ul>
+    </div>
+    {{- end}}
+  </section>
+  {{- end}}
+
+  {{- with $n.Skills}}
+  <section class="skills">
+    <h2>Practical skills</h2>
+    <ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>
+  </section>
+  {{- end}}
+
+  {{- if or $v.From $v.To $v.Projects $v.SeeAlso}}
+  <section class="links">
+    <h2>In the graph</h2>
+    {{- with $v.From}}
+    <h3>Made possible by</h3>
+    <ul class="edges">{{range .}}<li><a href="/nodes/{{.From.ID}}">{{.From.Title}}</a>{{with .Why}}: {{.}}{{end}}</li>{{end}}</ul>
+    {{- end}}
+    {{- with $v.To}}
+    <h3>Leads to</h3>
+    <ul class="edges">{{range .}}<li><span class="via via-{{.Kind}}">{{viaLabel .Kind}}</span> <a href="/nodes/{{.To.ID}}">{{.To.Title}}</a>{{with .Why}}: {{.}}{{end}}</li>{{end}}</ul>
+    {{- end}}
+    {{- with $v.Projects}}
+    <h3>Adds to</h3>
+    <ul class="edges">{{range .}}<li><a href="/nodes/{{.To.ID}}">{{.To.Title}}</a>{{with .Why}}: {{.}}{{end}}</li>{{end}}</ul>
+    {{- end}}
+    {{- with $v.SeeAlso}}
+    <h3>See also</h3>
+    <ul class="edges">{{range .}}<li><a href="/nodes/{{.To.ID}}">{{.To.Title}}</a></li>{{end}}</ul>
+    {{- end}}
+  </section>
+  {{- end}}
+
+  {{- if $v.CanTrack}}
+  <section class="track">
+    <h2>Progress</h2>
+    {{- if $v.Students}}
+    {{- range $v.Students}}
+    <form method="post" action="/progress/{{.Student.ID}}/{{$n.ID}}" class="track-row">
+      <input type="hidden" name="csrf" value="{{$v.CSRF}}">
+      <input type="hidden" name="return_to" value="/nodes/{{$n.ID}}">
+      <label>{{.Student.Name}} <span class="muted">(Gr {{.Student.Grade}})</span>
+        <select name="status">
+          <option value="planned"{{if eq .Status "planned"}} selected{{end}}>Planned</option>
+          <option value="in_progress"{{if eq .Status "in_progress"}} selected{{end}}>In progress</option>
+          <option value="completed"{{if eq .Status "completed"}} selected{{end}}>Completed</option>
+        </select>
+      </label>
+      <button type="submit">Save</button>
+      <span class="muted">Now: {{statusLabel .Status}}</span>
+    </form>
+    {{- end}}
+    {{- else}}
+    <p><a href="/progress">Add a student</a> to start tracking.</p>
+    {{- end}}
+  </section>
+  {{- end}}
+</article>
+{{end}}

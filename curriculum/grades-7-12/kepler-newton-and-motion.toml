@@ -1,0 +1,86 @@
+id       = "kepler-newton-and-motion"
+title    = "Kepler, Newton and the Laws of Motion"
+kind     = "unit"
+grades   = ["11"]
+sequence = 1100
+era      = "Scientific Revolution (c. 1600–1700)"
+domains  = ["science", "history"]
+summary  = """
+Kepler's careful fit of Mars' orbit to an ellipse and Newton's unification of
+falling apples and orbiting moons under one law of gravity. Students reproduce
+key measurements and discover why describing changing motion demanded new
+mathematics."""
+why_it_matters = "Newtonian mechanics made it possible to predict tides, aim artillery, build engines and eventually land on the Moon; it is the template for what a physical law is."
+skills   = ["measure acceleration on a ramp", "plot an orbit from data", "explain a physical law in words and symbols"]
+
+[before]
+summary = "The heavens and earth were thought to follow different rules. Navigation, tides and planetary positions were predicted with complex tables that slowly drifted out of agreement with observation."
+points  = ["Ships lost at sea from poor position-finding", "No single explanation linking falling and orbiting"]
+
+[after]
+summary = "One set of laws covered heaven and earth. Motion became predictable, which transformed navigation, engineering and warfare and made physics a model for every science."
+points  = ["Accurate predictions of planets and tides", "Foundation for engines, bridges and spaceflight"]
+
+[liberal_arts]
+trivium    = ["logic"]
+quadrivium = ["geometry", "science"]
+
+[worldview.compare]
+agreements    = ["Kepler and Newton made real discoveries that anyone can check.", "Nature follows mathematical laws with astonishing precision."]
+disagreements = ["Whether the lawfulness of nature points to a Lawgiver or is simply a brute fact.", "Whether later scientists' 'no need of that hypothesis' strengthens or misreads Newton's own view."]
+questions     = ["Why would anyone expect nature to be mathematical in the first place?", "Does explaining how a system works settle why it exists?"]
+
+  [[worldview.lenses]]
+  key            = "biblical"
+  summary        = "Kepler described his work as thinking God's thoughts after Him, and Newton's General Scholium argued that the solar system's elegant order could proceed only from an intelligent and powerful Being."
+  strongest_case = "The founders themselves pursued natural law because they believed a rational Lawgiver made a rational world; on this view, science's success is evidence for, not against, that belief."
+
+    [[worldview.lenses.sources]]
+    title    = "The Newton Project (Newton's own writings, incl. theological)"
+    url      = "https://www.newtonproject.ox.ac.uk/"
+    modality = "primary_source"
+    free     = true
+
+  [[worldview.lenses]]
+  key            = "secular"
+  summary        = "Secular historians see the Scientific Revolution as the rise of mechanistic explanation; by Laplace, celestial mechanics no longer appealed to God, and natural causes became the standard of scientific explanation."
+  strongest_case = "Whatever the founders believed, the method succeeded because it works independently of belief: the same equations hold for every investigator, and explanatory progress came from removing appeals to purpose from physics."
+
+[[resources]]
+title    = "Gravity and Orbits"
+url      = "https://phet.colorado.edu/en/simulations/gravity-and-orbits"
+provider = "PhET, University of Colorado"
+modality = "interactive"
+free     = true
+
+[[resources]]
+title    = "Ramp and marble: Galileo's acceleration experiment"
+modality = "hands_on"
+free     = true
+notes    = "Time a marble over marked distances on a long board; plot distance vs. time squared."
+
+[[resources]]
+title    = "Night-sky observing: track a planet for a month"
+modality = "field"
+free     = true
+notes    = "Record a bright planet's position against the stars weekly in the nature journal."
+
+[[edges]]
+to   = "athens-and-the-liberal-arts"
+kind = "requires"
+why  = "Kepler's ellipses and Newton's Principia are written in the language of Greek geometry and proof."
+
+[[edges]]
+to   = "calculus-of-change"
+kind = "unlocks"
+why  = "Speed and force change every instant; Newton invented fluxions (calculus) precisely to compute with them."
+
+[[edges]]
+to   = "book-of-centuries"
+kind = "contributes_to"
+why  = "Adds Copernicus, Galileo, Kepler, Newton and Laplace."
+
+[[edges]]
+to   = "nature-journal"
+kind = "contributes_to"
+why  = "A month of planet positions plotted by hand."

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <meta name="description" content="{{.Description}}">
+  <link rel="canonical" href="{{.Canonical}}">
+  {{- if .NoIndex}}
+  <meta name="robots" content="noindex">
+  {{- end}}
+  <meta property="og:title" content="{{.Title}}">
+  <meta property="og:description" content="{{.Description}}">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script defer src="/static/js/app.js"></script>
+  <script defer src="/static/vendor/alpine-3.17.6.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Logos <span>Graph</span></a>
+    <nav aria-label="Main">
+      <a href="/curriculum"{{if eq .Path "/curriculum"}} aria-current="page"{{end}}>Curriculum</a>
+      {{- if .User}}
+      <a href="/progress"{{if eq .Path "/progress"}} aria-current="page"{{end}}>Progress</a>
+      {{- if .User.IsAdmin}}<a href="/admin">Admin</a>{{end}}
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <button type="submit" class="link">Sign out</button>
+      </form>
+      {{- else if .AuthEnabled}}
+      <a href="/login?return_to={{.Path}}">Sign in</a>
+      {{- end}}
+    </nav>
+  </header>
+  <main id="main">
+    {{template "content" .}}
+  </main>
+  <footer class="site-footer">
+    <p>Logos Graph: a free, open K-12 curriculum. Read everything without an account; sign in only to track progress.</p>
+  </footer>
+</body>
+</html>

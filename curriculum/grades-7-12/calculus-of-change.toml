@@ -1,0 +1,44 @@
+id       = "calculus-of-change"
+title    = "Calculus: The Mathematics of Change"
+kind     = "math"
+grades   = ["11", "12"]
+sequence = 1110
+domains  = ["math", "science"]
+summary  = """
+Rates of change (derivatives) and accumulation (integrals), introduced through
+velocity, acceleration and orbits, then generalized."""
+skills   = ["derivative as instantaneous rate", "integral as accumulated change", "model a falling body and a projectile"]
+
+[demand]
+problem = "A falling apple and the orbiting Moon change speed and direction every instant. How do you calculate with quantities that never stand still?"
+
+[before]
+summary = "Mathematics handled static shapes and steady rates well, but changing motion could only be approximated piece by piece."
+
+[after]
+summary = "Calculus let Newton derive Kepler's laws from one law of gravity, and later powered engineering, economics, medicine and spaceflight."
+
+[[resources]]
+title    = "Essence of Calculus"
+url      = "https://www.3blue1brown.com/topics/calculus"
+provider = "3Blue1Brown"
+modality = "video"
+free     = true
+
+[[resources]]
+title    = "Single Variable Calculus (18.01SC)"
+url      = "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+provider = "MIT OpenCourseWare"
+modality = "video"
+free     = true
+
+[[resources]]
+title    = "Launch and measure a water rocket"
+modality = "hands_on"
+free     = true
+notes    = "Film a launch, extract height vs. time, and compare velocity from the data with the derivative of your model."
+
+[[edges]]
+to   = "builders-notebook"
+kind = "contributes_to"
+why  = "Projectile model checked against a real launch."

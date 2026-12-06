@@ -1,0 +1,144 @@
+id       = "origins-of-life-and-design"
+title    = "Origins: Deep Time, Design and Descent"
+kind     = "unit"
+grades   = ["9"]
+sequence = 900
+era      = "Modern (1830s geology through the 1953 DNA discovery to today)"
+domains  = ["natural_history", "science", "history"]
+summary  = """
+How did the living world come to be the way it is? Students set the biblical
+account beside the secular scientific account, then examine Intelligent Design
+and evolutionary theory using each side's best sources, and learn to say
+precisely where believers and non-believers agree and where they part."""
+why_it_matters = "Questions of origin shape how people think about human worth, medicine, ethics and what science can and cannot settle. Fluency in each case, stated fairly, is a mark of an educated person."
+skills   = ["state an opposing view so its holders would agree with your summary", "separate evidence from interpretation", "use a microscope and keep a lab record"]
+
+[before]
+summary = "Before modern geology, microscopes and genetics, people reasoned about origins from Scripture, philosophy and what the naked eye could see; cells, fossils' layering and heredity's mechanism were unknown."
+points  = ["No knowledge of cells or DNA", "Fossils seen as curiosities without stratigraphic context"]
+
+[after]
+summary = "Geology, Darwin's 1859 theory and the 1953 discovery of DNA's structure transformed biology and medicine, and also sharpened the debate: both evolutionary and design arguments now turn on molecular evidence."
+points  = ["Heredity understood as coded information", "Medicine and agriculture built on genetics", "Origins debate moves to the molecular level"]
+
+[worldview.compare]
+agreements = [
+  "Nature is orderly and intelligible, which is why science works at all.",
+  "DNA stores information that cells read and copy.",
+  "Natural selection and mutation operate in living populations today.",
+  "Evidence should be examined honestly and claims stated accurately.",
+]
+disagreements = [
+  "Whether undirected natural processes are sufficient to produce new biological information and complex systems.",
+  "Whether design inferences can count as science or must be set aside under methodological naturalism.",
+  "The age of the earth (where Christians themselves differ: young-earth, old-earth and evolutionary-creation views).",
+  "How humans came to be, and what that implies about human uniqueness.",
+]
+questions = [
+  "What evidence would count against each view, according to its own proponents?",
+  "Is 'we don't know yet' a different claim from 'a mind did it'? When is each reasonable?",
+  "Why do some Christians accept evolutionary theory, and why do some non-religious scholars question parts of neo-Darwinism?",
+]
+
+  [[worldview.lenses]]
+  key            = "biblical"
+  summary        = "God created the heavens, the earth and living kinds (Genesis 1–2) and made humans uniquely in His image. Christians hold this together with differing views on the age of the earth and the means of creation."
+  strongest_case = "A rational Creator explains why nature is lawful and why human reason can grasp it, a conviction held by many founders of modern science, and it grounds human dignity in something deeper than usefulness."
+
+    [[worldview.lenses.sources]]
+    title    = "Genesis 1–2"
+    url      = "https://www.biblegateway.com/passage/?search=Genesis+1-2&version=KJV"
+    modality = "primary_source"
+    free     = true
+
+    [[worldview.lenses.sources]]
+    title    = "Answers in Genesis (young-earth creation)"
+    url      = "https://answersingenesis.org/"
+    modality = "video"
+    free     = true
+
+    [[worldview.lenses.sources]]
+    title    = "Reasons to Believe (old-earth creation)"
+    url      = "https://reasons.org/"
+    modality = "audio"
+    free     = true
+
+    [[worldview.lenses.sources]]
+    title    = "BioLogos (evolutionary creation)"
+    url      = "https://biologos.org/"
+    modality = "reading"
+    free     = true
+
+  [[worldview.lenses]]
+  key            = "secular"
+  summary        = "Mainstream science explains nature by natural causes. On this account the universe is about 13.8 billion years old, Earth about 4.5 billion, and life arose through natural chemistry, a question origin-of-life research is still working on."
+  strongest_case = "Limiting explanations to testable natural causes has been remarkably productive; independent dating methods converge on deep time, and many past gaps in knowledge were later filled by natural explanations."
+
+    [[worldview.lenses.sources]]
+    title    = "Smithsonian Human Origins Program"
+    url      = "https://humanorigins.si.edu/"
+    modality = "interactive"
+    free     = true
+
+  [[worldview.lenses]]
+  key            = "intelligent_design"
+  summary        = "Intelligent Design argues that some features of life, such as the coded information in DNA and certain molecular machines, are best explained by an intelligent cause, inferred from patterns that are both highly improbable and functionally specified. It does not claim to identify the designer from science alone."
+  strongest_case = "In every case where we know the origin of large amounts of functional, specified information (language, code), it comes from a mind. Proponents argue this is an inference to the best explanation, the same reasoning used in archaeology and forensics, not an argument from ignorance."
+
+    [[worldview.lenses.sources]]
+    title    = "Discovery Institute: Intelligent Design"
+    url      = "https://www.discovery.org/id/"
+    modality = "video"
+    free     = true
+
+  [[worldview.lenses]]
+  key            = "evolutionary"
+  summary        = "Evolutionary theory holds that living things share common ancestry and diversified over long periods through natural selection, mutation, genetic drift and gene flow."
+  strongest_case = "Independent lines of evidence (fossil sequences, comparative anatomy, biogeography and shared patterns in DNA) converge on one branching tree, the theory has made successful predictions, and it underpins much of modern biology and medicine. Many Christians accept it as the means God used."
+
+    [[worldview.lenses.sources]]
+    title    = "On the Origin of Species (1859)"
+    url      = "https://www.gutenberg.org/ebooks/1228"
+    modality = "primary_source"
+    free     = true
+
+    [[worldview.lenses.sources]]
+    title    = "Understanding Evolution"
+    url      = "https://evolution.berkeley.edu/"
+    modality = "reading"
+    free     = true
+
+[[resources]]
+title    = "Natural selection simulation"
+url      = "https://phet.colorado.edu/en/simulations/natural-selection"
+provider = "PhET, University of Colorado"
+modality = "interactive"
+free     = true
+notes    = "Run it, then list what the model assumes and what it leaves out."
+
+[[resources]]
+title    = "Pond-water microscopy"
+modality = "hands_on"
+free     = true
+notes    = "Sketch single-celled organisms in the nature journal and estimate their size."
+
+[[resources]]
+title    = "Steelman exercise"
+modality = "hands_on"
+free     = true
+notes    = "Write a one-page summary of the view you find least convincing, then have someone who holds it (or their best source) check whether it is fair."
+
+[[edges]]
+to   = "probability-and-chance"
+kind = "unlocks"
+why  = "Design arguments and population genetics both turn on how probable an outcome is; you can't weigh either without probability."
+
+[[edges]]
+to   = "nature-journal"
+kind = "contributes_to"
+why  = "Microscopy drawings and years of observations become evidence to reason from."
+
+[[edges]]
+to   = "book-of-centuries"
+kind = "contributes_to"
+why  = "Adds Lyell, Darwin, Mendel, Watson, Crick and Franklin, plus modern design proponents and critics."

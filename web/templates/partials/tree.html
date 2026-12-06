@@ -1,0 +1,25 @@
+{{define "tree"}}
+<ul class="tree">
+  {{- range .}}
+  <li>
+    {{- if .Ref}}
+    <div class="tree-leaf tree-ref">{{template "tree-label" .}} <small class="muted">(expanded above)</small></div>
+    {{- else if .Children}}
+    <details open>
+      <summary>{{template "tree-label" .}}</summary>
+      {{template "tree" .Children}}
+    </details>
+    {{- else}}
+    <div class="tree-leaf">{{template "tree-label" .}}</div>
+    {{- end}}
+  </li>
+  {{- end}}
+</ul>
+{{end}}
+
+{{define "tree-label" -}}
+{{with .Via}}<span class="via via-{{.}}">{{viaLabel .}}</span> {{end -}}
+<a href="/nodes/{{.Node.ID}}">{{.Node.Title}}</a>
+<span class="badge kind-{{.Node.Kind}}">{{.Node.Kind}}</span>
+<span class="muted">Gr {{.Node.GradeLabel}}</span>
+{{- end}}

@@ -1,0 +1,18 @@
+id       = "nature-journal"
+title    = "Nature Journal"
+kind     = "project"
+grades   = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+sequence = 1
+summary  = """
+Direct observation of creation, recorded by hand every week from kindergarten
+on: drawings, counts, weather, questions. In later grades it becomes the raw
+data for science units."""
+
+[artifact]
+description = "A multi-year field journal of first-hand observations of plants, animals, sky and weather."
+form        = "sketchbook series, one per year"
+milestones  = [
+  "K: weekly drawing and counting walk",
+  "Grade 6: seasonal comparisons across five years of entries",
+  "Grade 9: observations used as evidence in origins discussions",
+]

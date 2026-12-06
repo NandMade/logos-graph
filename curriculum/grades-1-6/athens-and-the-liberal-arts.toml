@@ -1,0 +1,78 @@
+id       = "athens-and-the-liberal-arts"
+title    = "Athens and the Liberal Arts"
+kind     = "unit"
+grades   = ["6"]
+sequence = 600
+era      = "Ancient Greece (Classical Athens, 5th–4th c. BC)"
+domains  = ["history", "philosophy", "language"]
+summary  = """
+In Athens, citizens had to persuade assemblies and juries, and philosophers
+asked how anyone can know what is true. Students meet Socrates, Plato and
+Euclid, and begin the Trivium and a revised Quadrivium that will frame every
+later grade."""
+why_it_matters = "Greek tools for clear thinking, good argument and rigorous proof still shape law, science and how we read Scripture itself; the New Testament was written in Greek."
+skills   = ["parse a sentence's grammar", "spot a valid vs. invalid argument", "give a short persuasive speech"]
+
+[before]
+summary = "Knowledge was passed down as tradition and decree; disputes were settled by rank or force, and there was no shared method for testing an argument."
+points  = ["No formal logic for checking reasoning", "Geometry known as recipes, not proofs"]
+
+[after]
+summary = "Grammar, logic and rhetoric gave citizens tools to examine claims, and Euclid's proofs showed how a few starting truths can establish many more."
+points  = ["Arguments can be tested for validity", "Mathematics becomes proof, not just procedure"]
+
+[liberal_arts]
+pivot      = true
+trivium    = ["grammar", "logic", "rhetoric"]
+quadrivium = ["arithmetic", "geometry", "science", "philosophy"]
+notes      = "Revised Quadrivium: science replaces astronomy and philosophy replaces music. From here on, units tag the arts they exercise."
+
+[worldview]
+  [[worldview.lenses]]
+  key            = "biblical"
+  summary        = "Daniel's visions describe a swift kingdom from the west (Dan 8), which Christians have long read as Greece under Alexander, and Paul later reasons with Athenian philosophers on the Areopagus (Acts 17)."
+  strongest_case = "Scripture treats Greek learning as real wisdom that God providentially used: the Greek language and roads carried the gospel, and Paul quotes Greek poets while pointing beyond them to the Creator they sought."
+
+    [[worldview.lenses.sources]]
+    title    = "Acts 17:16-34 (Paul in Athens)"
+    url      = "https://www.biblegateway.com/passage/?search=Acts+17%3A16-34&version=KJV"
+    modality = "primary_source"
+    free     = true
+
+[[resources]]
+title    = "Plato, Apology (Socrates' defense)"
+url      = "http://classics.mit.edu/Plato/apology.html"
+provider = "MIT Internet Classics Archive"
+modality = "primary_source"
+free     = true
+notes    = "Read aloud together in short sections; act out the trial."
+
+[[resources]]
+title    = "Euclid's Elements, Book I (interactive diagrams)"
+url      = "https://mathcs.clarku.edu/~djoyce/java/elements/elements.html"
+provider = "David E. Joyce, Clark University"
+modality = "interactive"
+free     = true
+
+[[resources]]
+title    = "Audiobook: Greek myths and histories retold for children"
+url      = "https://librivox.org/"
+provider = "LibriVox"
+modality = "audio"
+free     = true
+
+[[resources]]
+title    = "Mock assembly"
+modality = "hands_on"
+free     = true
+notes    = "Family 'assembly' debates a real household decision; each speaker must state a claim, a reason and an answer to an objection."
+
+[[edges]]
+to   = "first-cities-and-the-cubit"
+kind = "requires"
+why  = "Greek geometry and architecture built on Egyptian measuring and surveying."
+
+[[edges]]
+to   = "book-of-centuries"
+kind = "contributes_to"
+why  = "Adds the classical Greek spread: Socrates, Plato, Euclid, Alexander."

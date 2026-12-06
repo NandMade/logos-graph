@@ -1,0 +1,19 @@
+id       = "builders-notebook"
+title    = "The Builder's Notebook"
+kind     = "project"
+grades   = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+sequence = 3
+summary  = """
+A working notebook of things measured, built, proved and calculated. Math that a
+unit unlocks gets used here on something real: a raised bed, a model, a proof,
+a trajectory. By graduation it is a portfolio of practical skill."""
+
+[artifact]
+description = "A cumulative maker's portfolio of measured drawings, built objects (photographed), proofs and calculations."
+form        = "grid-paper notebook plus photo log of physical builds"
+milestones  = [
+  "K: tally sheets and counted collections from the garden",
+  "Grade 3: square-cornered raised bed laid out with a 3-4-5 rope",
+  "Grade 9: probability experiments with recorded data",
+  "Grade 11: projectile and orbit calculations checked against a real launch",
+]

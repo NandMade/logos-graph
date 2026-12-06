@@ -1,0 +1,76 @@
+id       = "first-cities-and-the-cubit"
+title    = "First Cities and the Cubit"
+kind     = "unit"
+grades   = ["3"]
+sequence = 300
+era      = "Ancient Near East (after the Flood to Babel and early Egypt)"
+domains  = ["history", "practical"]
+summary  = """
+Scripture records Cain building a city, Noah building an ark to exact cubit
+measurements, and the builders of Babel firing bricks. Egypt and Mesopotamia
+leave us measuring rods, brick molds and surveyed fields. Students trace how
+building together forced people to agree on measures."""
+why_it_matters = "Shared units of length made it possible to build large, safe structures and to divide land fairly, and they still underlie every trade today."
+skills   = ["measuring with body units and a standard rod", "making sun-dried bricks", "laying out a square corner"]
+
+[before]
+summary = "Shelters were built by eye. One builder's 'arm-length' differed from another's, so walls didn't meet and land disputes had no fair answer."
+points  = ["No way to repeat a successful design exactly", "Field boundaries lost after every flood"]
+
+[after]
+summary = "A standard cubit, kept on a master rod, let crews build arks, ziggurats and pyramids to plan and re-mark fields after floods."
+points  = ["Plans could be shared and repeated", "Disputes over land could be settled by measurement"]
+
+[worldview]
+  [[worldview.lenses]]
+  key            = "biblical"
+  summary        = "Genesis presents early humans as builders made in God's image: Cain founds a city (Gen 4:17), Noah builds the ark to God's measurements in cubits (Gen 6:15), and Babel shows building ambition turned to pride (Gen 11)."
+  strongest_case = "The biblical account treats measuring and building as good gifts that reflect an orderly Creator, while warning that the same skill can serve pride. It explains both the dignity and the danger of human making."
+
+    [[worldview.lenses.sources]]
+    title    = "Genesis 6:13-22 (the ark's measurements)"
+    url      = "https://www.biblegateway.com/passage/?search=Genesis+6%3A13-22&version=KJV"
+    modality = "primary_source"
+    free     = true
+
+    [[worldview.lenses.sources]]
+    title    = "Genesis 11:1-9 (Babel)"
+    url      = "https://www.biblegateway.com/passage/?search=Genesis+11%3A1-9&version=KJV"
+    modality = "primary_source"
+    free     = true
+
+[[resources]]
+title    = "Measure the ark in the yard"
+modality = "hands_on"
+free     = true
+minutes  = 60
+notes    = "Measure your own cubit (elbow to fingertip). Pace out 300 cubits with stakes and string and compare it with your house."
+
+[[resources]]
+title    = "Rhind Mathematical Papyrus and Egyptian measuring objects"
+url      = "https://www.britishmuseum.org/collection"
+provider = "British Museum (collection online)"
+modality = "primary_source"
+free     = true
+notes    = "Search 'Rhind papyrus' and 'cubit rod' and look at the real objects together."
+
+[[resources]]
+title    = "Mud-brick making"
+modality = "hands_on"
+free     = true
+notes    = "Mix clay soil, straw and water; press into a wooden mold; sun-dry. Measure shrinkage."
+
+[[edges]]
+to   = "geometry-of-the-field"
+kind = "unlocks"
+why  = "Re-marking flooded fields and squaring building corners is the problem geometry ('earth-measure') was born to solve."
+
+[[edges]]
+to   = "book-of-centuries"
+kind = "contributes_to"
+why  = "Adds the Flood, Babel and early Egypt pages with sketches of a cubit rod."
+
+[[edges]]
+to   = "builders-notebook"
+kind = "contributes_to"
+why  = "Measured drawing of the ark staked out in the yard."

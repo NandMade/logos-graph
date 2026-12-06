@@ -1,0 +1,18 @@
+id       = "book-of-centuries"
+title    = "Book of Centuries"
+kind     = "project"
+grades   = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+sequence = 2
+summary  = """
+One bound book, kept from grade 1 to graduation, with a spread per century.
+Every unit adds people, inventions, maps and sketches to the page where they
+belong, so students can see the whole human story accumulate in their own hand."""
+
+[artifact]
+description = "A hand-made timeline book that holds every person, discovery and event the student meets, in its century."
+form        = "bound notebook (one spread per century; creation/pre-history pages up front)"
+milestones  = [
+  "Grade 1: set up the book and add the first family and Genesis pages",
+  "Grade 6: classical world fully illustrated; first Trivium notes added",
+  "Grade 12: every unit represented; written reflection on the whole story",
+]

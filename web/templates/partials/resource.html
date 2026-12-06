@@ -1,0 +1,7 @@
+{{define "resource-link" -}}
+{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener">{{.Title}}</a>{{else}}<span class="res-title">{{.Title}}</span>{{end}}
+{{- with .Provider}} <span class="muted">· {{.}}</span>{{end}}
+{{- if .Minutes}} <span class="muted">· {{.Minutes}} min</span>{{end}}
+{{- if not .Free}} <span class="badge paid">paid</span>{{end}}
+{{- with .Notes}}<br><small>{{.}}</small>{{end}}
+{{- end}}

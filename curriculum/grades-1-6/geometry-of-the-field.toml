@@ -1,0 +1,39 @@
+id       = "geometry-of-the-field"
+title    = "Geometry of the Field: Area, Right Angles and the 3-4-5 Rope"
+kind     = "math"
+grades   = ["3"]
+sequence = 310
+domains  = ["math", "practical"]
+summary  = """
+Rectangles and area as 'how much field', perimeter as 'how much fence', and the
+rope-stretcher's 3-4-5 knot for a true right angle. Multiplication is introduced
+as the fast way to count square cubits."""
+skills   = ["area and perimeter of rectangles", "make a right angle with a 12-knot rope", "multiplication as repeated rows"]
+
+[demand]
+problem = "After the Nile floods, the boundary stones are gone. How do we re-mark each family's field so it has the same area and square corners as before?"
+
+[before]
+summary = "Fields were paced out by eye, corners were crooked, and two farmers could each claim the land in between."
+
+[after]
+summary = "Surveyors with knotted ropes could restore fields exactly and builders could square foundations, so structures stood and taxes were fair."
+
+[[resources]]
+title    = "12-knot rope right angle"
+modality = "hands_on"
+free     = true
+minutes  = 45
+notes    = "Tie 12 equally spaced knots in a loop; stretch into a 3-4-5 triangle; use it to lay out a raised garden bed."
+
+[[resources]]
+title    = "Geometry: area and perimeter"
+url      = "https://www.khanacademy.org/math/geometry"
+provider = "Khan Academy"
+modality = "video"
+free     = true
+
+[[edges]]
+to   = "builders-notebook"
+kind = "contributes_to"
+why  = "Plan and photo of a square-cornered raised bed, with area and fence-length worked out."

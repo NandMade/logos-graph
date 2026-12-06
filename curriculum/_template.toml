@@ -1,0 +1,59 @@
+# Copy this file to a grade-band folder and rename it <id>.toml.
+# Files starting with "_" are ignored by the loader.
+# Run `make validate` after every edit; the validator enforces the rules below.
+
+id       = "my-unit-slug"            # lowercase-hyphenated, unique
+title    = "Human-readable title"
+kind     = "unit"                    # unit | math | project
+grades   = ["4"]                     # K, 1..12 (a node may span grades)
+sequence = 410                       # convention: grade*100 + n (K = 10, 20, ...)
+era      = "Where/when this sits in the human story"
+domains  = ["history"]               # reading writing math nature_study science history
+                                     # natural_history geography philosophy language arts practical
+summary  = "What students do and discover."
+why_it_matters = "Why humanity (and this student) needs this."
+skills   = ["practical skill gained"]
+
+[before]                             # REQUIRED (unit, math)
+summary = "Life, risk or capability before this was known."
+points  = ["optional specifics"]
+
+[after]                              # REQUIRED (unit, math)
+summary = "What changed once people had it."
+
+# [demand]                           # REQUIRED for kind = "math"
+# problem = "The real problem that makes this math necessary."
+# ...and some non-math node earlier in the sequence must `unlocks` this one.
+
+# [artifact]                         # REQUIRED for kind = "project"
+# description = "The enduring thing students build."
+
+# [liberal_arts]                     # only at/after the Greece-Rome pivot
+# trivium    = ["logic"]             # grammar logic rhetoric
+# quadrivium = ["science"]           # arithmetic geometry science philosophy
+
+# Worldview (history / natural_history only):
+#   grades 1-6  -> biblical lens
+#   grades 7-12 -> biblical + secular (+ intelligent_design + evolutionary for natural_history)
+#                  and a [worldview.compare] block
+# [[worldview.lenses]]
+# key            = "biblical"        # biblical secular intelligent_design evolutionary
+# summary        = "The account in a few sentences."
+# strongest_case = "The account as its most careful proponents would give it."
+
+# At least 2 FREE resources across 2+ modalities, at least one beyond reading.
+[[resources]]
+title    = "A hands-on activity"
+modality = "hands_on"                # video audio primary_source hands_on field interactive art music reading
+free     = true
+
+[[resources]]
+title    = "A video"
+url      = "https://example.org/"
+modality = "video"
+free     = true
+
+[[edges]]                            # every unit/math node must add to a project
+to   = "book-of-centuries"
+kind = "contributes_to"              # requires unlocks contributes_to see_also
+why  = "What this unit adds to the project."

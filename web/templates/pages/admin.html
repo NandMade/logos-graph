@@ -1,0 +1,22 @@
+{{define "content"}}{{$v := .Data}}
+<header class="page-head">
+  <h1>Admin</h1>
+  {{with $v.Message}}<p class="notice">{{.}}</p>{{end}}
+</header>
+<section>
+  <h2>Curriculum</h2>
+  <p>{{$v.Snapshot.C.Len}} nodes loaded {{$v.Snapshot.LoadedAt.Format "2006-01-02 15:04:05 MST"}}.</p>
+  <form method="post" action="/admin/reload">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <button type="submit">Reload curriculum</button>
+  </form>
+</section>
+<section>
+  <h2>Validation warnings</h2>
+  {{- with $v.Snapshot.Report.Warnings}}
+  <ul class="issues">{{range .}}<li><code>{{.Rule}}</code> <a href="/nodes/{{.NodeID}}">{{.NodeID}}</a>: {{.Message}}</li>{{end}}</ul>
+  {{- else}}
+  <p>None.</p>
+  {{- end}}
+</section>
+{{end}}

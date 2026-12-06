@@ -1,0 +1,59 @@
+id       = "counting-the-garden"
+title    = "Counting the Garden"
+kind     = "unit"
+grades   = ["K"]
+sequence = 10
+domains  = ["nature_study", "math"]
+summary  = """
+Plant seeds, watch them sprout, and count what you see: seeds in a packet, leaves
+on a stem, eggs in the coop, birds at the feeder. Science in kindergarten is
+direct experience of nature; math is counting things that matter."""
+why_it_matters = "Food, flocks and seasons were the first things people needed to keep track of; counting began with real things, not symbols."
+skills   = ["planting and watering seeds", "one-to-one counting to 20", "drawing what you observe"]
+
+[before]
+summary = "Without counting, a family could only say 'some' or 'many' seeds, sheep or days, and could not tell if any were missing."
+points  = ["No way to know if the flock came home complete", "No way to plan how much seed to save for spring"]
+
+[after]
+summary = "With counting, people could check their flocks, save the right amount of seed, and track days until harvest."
+points  = ["One-to-one matching catches what is missing", "Tallies let you remember a number tomorrow"]
+
+[[resources]]
+title    = "Seed-to-sprout window jar"
+modality = "hands_on"
+free     = true
+minutes  = 15
+notes    = "Bean seeds in a damp paper towel in a clear jar; count sprouts daily and draw them in the nature journal."
+
+[[resources]]
+title    = "Weekly counting walk"
+modality = "field"
+free     = true
+minutes  = 30
+notes    = "Same route every week. Count one thing (birds, flowers, puddles) and draw it."
+
+[[resources]]
+title    = "Nature journaling for families"
+url      = "https://johnmuirlaws.com/"
+provider = "John Muir Laws"
+modality = "video"
+free     = true
+notes    = "Short videos for the parent on how to journal alongside a young child."
+
+[[resources]]
+title    = "Early math: counting"
+url      = "https://www.khanacademy.org/math/early-math"
+provider = "Khan Academy"
+modality = "interactive"
+free     = true
+
+[[edges]]
+to   = "counting-and-tally-marks"
+kind = "unlocks"
+why  = "Counting real sprouts and eggs creates the need to record numbers we can't hold in our heads."
+
+[[edges]]
+to   = "nature-journal"
+kind = "contributes_to"
+why  = "First journal pages: a drawn and counted sprout each week."

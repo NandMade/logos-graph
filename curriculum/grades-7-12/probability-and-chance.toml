@@ -1,0 +1,45 @@
+id       = "probability-and-chance"
+title    = "Probability and Chance"
+kind     = "math"
+grades   = ["9"]
+sequence = 910
+domains  = ["math", "science"]
+summary  = """
+Sample spaces, independent events, the multiplication rule, expected value
+and the law of large numbers, learned by asking when a pattern is too unlikely
+to be chance."""
+skills   = ["compute probabilities of compound events", "run and record a simulation", "distinguish improbable from impossible"]
+
+[demand]
+problem = "How unlikely must a result be before we stop calling it chance? The origins debate, medical trials and insurance all depend on the answer."
+
+[before]
+summary = "Before probability theory (Pascal and Fermat, 1654), chance was treated as fate or luck, and gamblers, insurers and doctors had no way to quantify risk."
+
+[after]
+summary = "Quantified chance made insurance, clinical trials, quality control and modern statistics possible, and gave precise language to arguments about design and selection."
+
+[[resources]]
+title    = "Plinko probability"
+url      = "https://phet.colorado.edu/en/simulations/plinko-probability"
+provider = "PhET, University of Colorado"
+modality = "interactive"
+free     = true
+
+[[resources]]
+title    = "Statistics and probability"
+url      = "https://www.khanacademy.org/math/statistics-probability"
+provider = "Khan Academy"
+modality = "video"
+free     = true
+
+[[resources]]
+title    = "1,000 coin flips"
+modality = "hands_on"
+free     = true
+notes    = "Record streaks; compare with predictions; log results in the Builder's Notebook."
+
+[[edges]]
+to   = "builders-notebook"
+kind = "contributes_to"
+why  = "Experimental probability log with predicted vs. observed results."

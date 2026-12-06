@@ -1,0 +1,62 @@
+{{define "content"}}{{$v := .Data}}{{$csrf := .CSRF}}
+<header class="page-head">
+  <h1>Progress</h1>
+  <p class="lead">Signed in as {{with .User.Name}}{{.}}{{else}}{{.User.Email}}{{end}}.</p>
+</header>
+{{- if not $v.Enabled}}
+<p>Progress tracking isn't configured on this server.</p>
+{{- else}}
+<section class="students">
+  <h2>Students</h2>
+  {{- if $v.Students}}
+  <ul class="student-list">
+    {{- range $v.Students}}
+    <li{{if and $v.Selected (eq $v.Selected.ID .Student.ID)}} class="selected"{{end}}>
+      <a href="/progress?student={{.Student.ID}}">{{.Student.Name}}</a> <span class="muted">Gr {{.Student.Grade}} · {{.Completed}}/{{$v.Total}} completed · {{.InProgress}} in progress</span>
+    </li>
+    {{- end}}
+  </ul>
+  {{- else}}
+  <p>No students yet.</p>
+  {{- end}}
+  <form method="post" action="/progress/students" class="add-student">
+    <input type="hidden" name="csrf" value="{{$csrf}}">
+    <label>Name <input name="name" required maxlength="80"></label>
+    <label>Grade
+      <select name="grade">{{range grades}}<option value="{{.}}">{{.}}</option>{{end}}</select>
+    </label>
+    <button type="submit">Add student</button>
+  </form>
+</section>
+
+{{- with $v.Selected}}{{$sid := .ID}}
+<section class="student-progress">
+  <h2>{{.Name}}</h2>
+  <table class="seq">
+    <thead><tr><th scope="col">Gr</th><th scope="col">Unit</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      {{- range $v.Rows}}
+      <tr class="status-{{.Status}}">
+        <td class="num">{{.Node.GradeLabel}}</td>
+        <td><a href="/nodes/{{.Node.ID}}">{{.Node.Title}}</a></td>
+        <td>
+          <form method="post" action="/progress/{{$sid}}/{{.Node.ID}}" class="inline">
+            <input type="hidden" name="csrf" value="{{$csrf}}">
+            <input type="hidden" name="return_to" value="/progress?student={{$sid}}">
+            <select name="status" aria-label="Status for {{.Node.Title}}">
+              <option value="planned"{{if eq .Status "planned"}} selected{{end}}>Planned</option>
+              <option value="in_progress"{{if eq .Status "in_progress"}} selected{{end}}>In progress</option>
+              <option value="completed"{{if eq .Status "completed"}} selected{{end}}>Completed</option>
+            </select>
+            <button type="submit">Save</button>
+            <span class="muted small">{{statusLabel .Status}}</span>
+          </form>
+        </td>
+      </tr>
+      {{- end}}
+    </tbody>
+  </table>
+</section>
+{{- end}}
+{{- end}}
+{{end}}

@@ -1,0 +1,73 @@
+{{define "content"}}{{$v := .Data}}
+<div class="curriculum" x-data="curriculum('{{$v.View}}')" @click="navigate($event)" @popstate.window="onPop($event)" @keydown.escape.window="close()">
+  <header class="page-head">
+    <h1>Curriculum</h1>
+    <p class="lead">Read it in order, or follow the branches. Select any unit to see its full details.</p>
+    <nav class="view-toggle" aria-label="Choose a view">
+      <a href="/curriculum?view=sequence" @click.prevent="setView('sequence')"{{if eq $v.View "sequence"}} aria-current="page"{{end}} :aria-current="view === 'sequence' ? 'page' : null">Sequential view</a>
+      <a href="/curriculum?view=graph" @click.prevent="setView('graph')"{{if eq $v.View "graph"}} aria-current="page"{{end}} :aria-current="view === 'graph' ? 'page' : null">Graph view</a>
+    </nav>
+  </header>
+
+  <div class="workspace" :class="panelOpen && 'with-panel'">
+    <div class="views">
+      <section id="sequence-view" aria-label="Sequential view"{{if ne $v.View "sequence"}} hidden{{end}} :hidden="view !== 'sequence'">
+        {{- range $v.Groups}}
+        <h2 class="grade-head">{{if eq .Grade "K"}}Kindergarten{{else}}Grade {{.Grade}}{{end}}</h2>
+        <table class="seq">
+          <thead><tr><th scope="col">#</th><th scope="col">Unit</th><th scope="col">Before → After</th><th scope="col">Domains</th></tr></thead>
+          <tbody>
+            {{- range .Nodes}}
+            <tr class="row kind-{{.Kind}}" data-href="/nodes/{{.ID}}">
+              <td class="num">{{.Sequence}}</td>
+              <td>
+                <a href="/nodes/{{.ID}}">{{.Title}}</a>
+                <span class="badge kind-{{.Kind}}">{{.Kind}}</span>
+                {{with .Era}}<div class="muted small">{{.}}</div>{{end}}
+              </td>
+              <td class="ba-cell"><span class="b"><strong>Before:</strong> {{excerpt .Before.Summary 110}}</span> <span class="a"><strong>After:</strong> {{excerpt .After.Summary 110}}</span></td>
+              <td class="small">{{range $i, $d := .Domains}}{{if $i}}, {{end}}{{humanize $d}}{{end}}</td>
+            </tr>
+            {{- end}}
+          </tbody>
+        </table>
+        {{- end}}
+      </section>
+
+      <section id="graph-view" aria-label="Graph view"{{if ne $v.View "graph"}} hidden{{end}} :hidden="view !== 'graph'">
+        <p class="muted">Each branch shows what a unit unlocks or leads to. Nodes reached by more than one path are expanded once.</p>
+        <div class="tree-tools" hidden :hidden="false">
+          <button type="button" @click="expandAll(true)">Expand all</button>
+          <button type="button" @click="expandAll(false)">Collapse all</button>
+        </div>
+        {{template "tree" $v.Tree}}
+      </section>
+
+      <section class="projects" aria-label="Cumulative projects">
+        <h2>Cumulative projects</h2>
+        <div class="grid">
+          {{- range $v.Projects}}
+          <article class="project-card" data-href="/nodes/{{.Node.ID}}">
+            <h3><a href="/nodes/{{.Node.ID}}">{{.Node.Title}}</a></h3>
+            <p class="muted small">Grades {{.Node.GradeLabel}}</p>
+            {{with .Node.Artifact}}<p>{{.Description}}</p>{{end}}
+            {{- with .Contributors}}
+            <p class="small"><strong>Built by:</strong> {{range $i, $c := .}}{{if $i}}, {{end}}<a href="/nodes/{{$c.From.ID}}">{{$c.From.Title}}</a>{{end}}</p>
+            {{- end}}
+          </article>
+          {{- end}}
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel" x-cloak x-show="panelOpen" x-ref="panel" tabindex="-1" aria-label="Unit details" aria-live="polite">
+      <div class="panel-bar">
+        <a :href="current" class="small">Open full page</a>
+        <button type="button" class="close" @click="close()" aria-label="Close details">×</button>
+      </div>
+      <p x-show="loading" class="muted">Loading…</p>
+      <div x-html="panelHTML"></div>
+    </aside>
+  </div>
+</div>
+{{end}}

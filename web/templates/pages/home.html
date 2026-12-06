@@ -1,0 +1,21 @@
+{{define "content"}}{{$v := .Data}}
+<section class="hero">
+  <h1>Where we came from, how we got here, and why it matters.</h1>
+  <p class="lead">Logos Graph is a free K-12 homeschool curriculum laid out as a walk through the human knowledge graph. Every unit shows life <em>before</em> a discovery and <em>after</em> it, math grows out of the problems that made it necessary, and students build things that last.</p>
+  <p><a class="button" href="/curriculum">Explore the curriculum</a> <a class="button secondary" href="/curriculum?view=graph">See the graph</a></p>
+  <p class="muted">{{$v.Units}} units · {{$v.Math}} math branches · {{$v.Projects}} cumulative projects{{if $v.FirstGrade}} · grades {{$v.FirstGrade}}–{{$v.LastGrade}}{{end}}</p>
+</section>
+
+<section class="principles">
+  <h2>How it's built</h2>
+  <div class="grid">
+    <article><h3>A crawl, not a list</h3><p>Units are nodes in a graph. Each one says what it builds on and what it unlocks, so students see knowledge as a story with causes.</p></article>
+    <article><h3>Before and after</h3><p>Every unit asks what life, risk and capability looked like before this was known, and what changed once people had it.</p></article>
+    <article><h3>Math on demand</h3><p>Geometry branches off measuring fields and building; calculus branches off motion. Math appears when a real problem calls for it.</p></article>
+    <article><h3>Things that last</h3><p>Instead of throwaway worksheets, units add to multi-year projects: a Book of Centuries, a Builder's Notebook, a Nature Journal.</p></article>
+    <article><h3>Every sense</h3><p>Curated free resources across video, audio, primary sources, hands-on work and the outdoors, not reading alone.</p></article>
+    <article><h3>Worldviews, fairly</h3><p>Grades 1–6 read ancient and natural history from a biblical perspective. Grades 7–12 add secular accounts, Intelligent Design and evolutionary theory, each in its strongest form, and compare them honestly.</p></article>
+  </div>
+  <p>At ancient Greece and Rome the curriculum turns classical, introducing the Trivium (grammar, logic, rhetoric) and a revised Quadrivium: arithmetic, geometry, science and philosophy.</p>
+</section>
+{{end}}

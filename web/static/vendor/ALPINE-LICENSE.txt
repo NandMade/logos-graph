@@ -1,0 +1,2 @@
+Alpine.js v3.17.6 (https://github.com/alpinejs/alpine), MIT License.
+Copyright (c) Caleb Porzio and contributors.
